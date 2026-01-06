@@ -1,6 +1,76 @@
-# DLT Generator
+# 🏦 Spring-Capital: DLT Pipeline Generator
 
-A powerful command-line tool for generating Data Load Tool (DLT) extraction services from templates. Create production-ready data pipeline services for any API quickly and consistently.
+![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg)
+![Framework](https://img.shields.io/badge/framework-DLT-orange.svg)
+![Docker](https://img.shields.io/badge/docker-supported-blue.svg)
+
+**Spring-Capital** is an automated scaffolding engine for building production-ready Data Load Tool (DLT) services. It allows developers to generate complete, containerized ETL pipelines from simple configuration files, significantly reducing the time required to sync external API data with local databases.
+
+---
+
+## 🛠️ The Tech Stack
+
+### External Integrations
+* **HubSpot:** The primary integration used for data extraction (Contacts, Deals, Companies).
+* **REST APIs:** Generic support for any RESTful service with token-based authentication.
+
+### Internal Tools & Libraries
+* **dlt (Data Load Tool):** The core engine handling schema evolution and data normalization.
+* **Redis:** Utilized for caching and session management within generated services.
+* **PostgreSQL:** The target destination for extracted data.
+* **Marshmallow:** Used for robust data validation of API responses.
+* **Docker & Docker Compose:** Orchestrates the multi-container environment (API, DB, Redis).
+
+---
+
+## ✨ Key Features
+
+-   **⚙️ Service Scaffolding:** Generate a full microservice structure using the `dlt_generator.py` script.
+-   **🔄 Automated Schema Mapping:** Automatically transforms nested JSON from HubSpot/APIs into relational tables.
+-   **📊 Monitoring & Health:** Generated services include built-in `/health` and `/stats` endpoints.
+-   **🛡️ Multi-Environment Support:** Separate configurations for Development, Staging, and Production.
+-   **📚 Auto-Generated Docs:** Every service comes with **Swagger/OpenAPI** documentation out of the box.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.8+
+- Docker & Docker Compose
+- HubSpot Private App Access Token (for HubSpot testing)
+
+### Installation & Generation
+
+1.  **Clone the generator:**
+    ```bash
+    git clone [https://github.com/Grantlinkz/Spring-Capital.git](https://github.com/Grantlinkz/Spring-Capital.git)
+    cd Spring-Capital
+    ```
+
+2.  **Configure your service:**
+    Edit `config.json` to define your service name (e.g., "HubSpot-Sync") and API credentials.
+
+3.  **Generate the service:**
+    ```bash
+    python dlt_generator.py
+    ```
+
+4.  **Deploy via Docker:**
+    ```bash
+    cd generated_services/your-service-name
+    docker-compose up --build
+    ```
+
+---
+
+## 📂 Project Structure
+
+-   `templates/`: Core boilerplate used to clone new services.
+-   `dlt_generator.py`: The logic engine that processes templates and configurations.
+-   `config.json`: Centralized settings for the generator.
+-   `maintenance/`: Scripts for cleaning up old data and monitoring job status.
+
 
 ## ✨ Features
 
@@ -10,55 +80,6 @@ A powerful command-line tool for generating Data Load Tool (DLT) extraction serv
 - **Placeholder System**: Dynamic service name and configuration replacement
 - **Configuration-Driven**: JSON-based configuration for reproducible builds
 - **Production Ready**: Includes Docker Compose, health checks, logging, and error handling
-
-## 🚀 Quick Start
-
-### 1. Installation
-
-```bash
-# Clone or download the DLT Generator
-git clone <repository-url>
-
-# Ensure Python 3.8+ is installed
-python --version
-```
-
-### 2. First Run (Auto-Config Creation)
-
-```bash
-# Creates a sample config.json file
-python dlt_generator.py
-```
-
-### 3. Configure Your Service
-
-Edit the generated `config.json`:
-
-```json
-{
-  "project_name": "salesforce-etl",
-  "service_name": "salesforce",
-  "template_path": "./template",
-  "destination_dir": "./projects",
-  "ports": {
-    "dev": 5100,
-    "stage": 5101,
-    "prod": 5102
-  },
-  "force_overwrite": false,
-  "verbose": false
-}
-```
-
-### 4. Generate Your Service
-
-```bash
-# Generate the DLT service
-python dlt_generator.py
-
-# Or use a custom config file
-python dlt_generator.py -c my-salesforce-config.json
-```
 
 ## 📁 Template Structure
 
@@ -411,3 +432,9 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ---
 
 **DLT Generator v2.0.0** - Generate production-ready data pipeline services with ease!
+
+## 👨‍💻 Author
+
+**Grant Emeke Oseji**
+- GitHub: [@Grantlinkz](https://github.com/Grantlinkz)
+- 
